@@ -1,0 +1,222 @@
+%%
+% La siguiente plantilla esta basada en el siguiente enlace:
+% http://academic.reed.edu/physics/courses/Physics332.s08/reports.html
+% La plantilla original puede descargarse de ese sitio
+% Se dejo parte del texto original en inglés para ilustar el uso de la plantilla
+% Se hicieron algunas modificaciones para ajustar el idioma y otros detalles para completar un reporte técnico breve pero muy puntual
+% Enlace a la documentación del tipo de documento base (revtex4)
+% http://mirror.hmc.edu/ctan/macros/latex/contrib/revtex/doc/latex/revtex/source/revtex4-1.pdf
+%
+% En algunas distribuciones es necesario instalar el paquete texlive-publishers
+%
+%\documentclass[letterpaper,aps,twocolumn,pre,nofootinbib]{revtex4}
+%\documentclass[twocolumn]{article}
+\documentclass[conference]{IEEEtran}
+
+\usepackage[spanish]{babel}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{graphicx}
+%\usepackage{bbm}
+\usepackage[utf8]{inputenc} % Caracteres en Español (Acentos, ñs)
+\usepackage{url} % ACENTOS
+\usepackage{hyperref} % Referencias
+\usepackage{subfig}
+\usepackage{lipsum}
+\usepackage{balance}
+\usepackage{float}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% PARCHE PARA ELIMINAR LA FECHA DEL DOCUMENTO
+% 
+\usepackage{etoolbox}
+\makeatletter
+% \frontmatter@RRAP@format is responsible for the parentheses
+\patchcmd{\frontmatter@RRAP@format}{(}{}{}{}
+\patchcmd{\frontmatter@RRAP@format}{)}{}{}{}
+%\renewcommand\Dated@name{}
+\makeatother	
+% FIN DEL PARCHE
+% 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% PARCHE PARA PERMIRIR UTILIZAR BIBLATEX EN ESTA PANTLLA
+%\PassOptionsToPackage{square,numbers}{natbib}
+%\RequirePackage{natbib}  
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage[backend=bibtex,sorting=none]{biblatex}
+% Estas lineas permiten romper los hipervinculos muy largos !!!!
+\setcounter{biburllcpenalty}{7000}
+\setcounter{biburlucpenalty}{8000}
+\addbibresource{references.bib}
+
+% Actualiza en automático la fecha de las citas de internet a la fecha de la compilación del documento
+\usepackage{datetime}
+\newdateformat{specialdate}{\twodigit{\THEDAY}-\twodigit{\THEMONTH}-\THEYEAR}
+\date{\specialdate\today}
+
+% la sentencia \burl en las citas... 
+\usepackage[hyphenbreaks]{breakurl}
+
+\renewcommand\spanishtablename{Tabla}
+\renewcommand\spanishfigurename{Figura}
+
+%\usepackage{datetime}
+%\newdateformat{specialdate}{\twodigit{\THEDAY}-\twodigit{\THEMONTH}-\THEYEAR}
+%\newdateformat{specialdate}{\twodigit{\THEDAY}-\THEYEAR}
+%\date{\specialdate\today}
+
+
+\begin{document}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Definitions
+%
+%
+% Define your special symbols here
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% use to set width of figures
+\newcommand{\breite}{0.9} %  for twocolumn
+\newcommand{\RelacionFiguradoscolumnas}{0.9}
+\newcommand{\RelacionFiguradoscolumnasPuntoCinco}{0.45}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% End Definitions
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%Title of paper
+\title{Proyecto individual de unidad 2 \\  
+Pitagoras Animation}
+
+% Trabajo Individual
+\author{
+    \IEEEauthorblockN{
+    Jose Manuel Alonso Cepeda \IEEEauthorrefmark{1}}\\
+    \IEEEauthorblockA{\IEEEauthorrefmark{1}Ingeniería en Tecnologías de la Información\\
+    Universidad Politécnica de Victoria}
+}
+
+
+%\date{}
+
+\maketitle
+
+\begin{abstract}
+Esta aplicación móvil, \textit{Pitagoras Animation}, desarrollada en Java para Android, muestra de forma visual e interactiva el Teorema de Pitágoras mediante una animación progresiva. A través de controles simples, el usuario puede observar la construcción del triángulo rectángulo y los cuadrados de sus lados, lo que la convierte en una herramienta educativa útil para la enseñanza de geometría.
+\end{abstract}
+
+
+
+
+\section{Introducción}
+
+La visualización interactiva de conceptos matemáticos es una herramienta poderosa en la enseñanza, ya que permite reforzar la comprensión mediante representaciones dinámicas. Uno de los teoremas más conocidos en geometría es el de Pitágoras, fundamental en el estudio de triángulos rectángulos y ampliamente aplicado en matemáticas, física y computación gráfica.
+
+\textit{Pitagoras Animation} es una aplicación móvil desarrollada en Java para Android que tiene como propósito ilustrar de forma visual y progresiva el Teorema de Pitágoras. A través de animaciones personalizadas, la app muestra la construcción del triángulo rectángulo, los cuadrados de sus lados y la fórmula matemática asociada.
+
+La aplicación está diseñada con una interfaz minimalista y controles intuitivos que permiten pausar, reanudar o reiniciar la animación. Esto facilita su uso como recurso didáctico, ideal para estudiantes, docentes o cualquier persona interesada en comprender el teorema desde una perspectiva visual.
+
+
+
+
+\section{Desarrollo Experimental}
+
+La aplicación \textit{Pitagoras Animation} fue desarrollada en Java para Android, utilizando vistas personalizadas que permiten dibujar y animar formas geométricas sobre un lienzo virtual con \texttt{Canvas} y \texttt{ValueAnimator}. La construcción del proyecto se guió principalmente por la documentación oficial de Android para componentes personalizados \cite{androiddev-customviews}, lo cual facilitó el manejo de animaciones dentro de una vista extendida (\texttt{PitagorasAnimationView}).
+
+La lógica de animación se estructura en cinco fases principales: construcción del triángulo rectángulo, despliegue de los cuadrados de los catetos, despliegue del cuadrado de la hipotenusa, y finalmente, presentación de la fórmula del teorema. Estas etapas están sincronizadas mediante interpolaciones suaves (\textit{easing}) y manejos progresivos del alfa para lograr un efecto educativo y estético. La Figura~\ref{fig:diagrama-flujo} muestra el flujo general del sistema, desde la inicialización de la vista hasta el control del ciclo de animación.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.55\textwidth]{assets/FD.png}
+    \caption{Diagrama de flujo general de \textit{Pitagoras Animation}.}
+    \label{fig:diagrama-flujo}
+\end{figure}
+
+El diseño visual de la animación fue influenciado por herramientas interactivas como GeoGebra, que ofrece visualizaciones dinámicas del teorema \cite{geogebra-pythagoras}. Las referencias educativas de Khan Academy y Math is Fun ayudaron a organizar la progresión didáctica en la que se muestran los elementos geométricos y su significado \cite{khanacademy-pythagoras, mathsisfun-pythagoras}. 
+
+Para implementar los gradientes, sombras y efectos visuales, se retomaron conceptos del libro \textit{The Nature of Code} de Shiffman \cite{ShiffmanNatureCode}, el cual explora cómo aplicar simulaciones físicas y visualizaciones programadas, y de \textit{Processing: A Programming Handbook for Visual Designers and Artists}, que introduce la lógica detrás del dibujo dinámico con código \cite{ReasProcessing}. Estos principios fueron adaptados al entorno Android, aprovechando las capacidades de dibujo vectorial y composición visual.
+
+La estructura del código se basó en principios de programación orientada a objetos, como se discute en \textit{Think Java} \cite{DowneyThinkJava}, permitiendo encapsular comportamientos específicos de la animación y hacer el sistema modular y reutilizable. Además, se exploró cómo otras aplicaciones integran visualizaciones geométricas, como se muestra en foros de Stack Overflow donde se discuten posibles integraciones entre GeoGebra y Android Studio \cite{stackoverflow-geogebra-android}.
+
+El libro \textit{Open Geometry with GeoGebra} sirvió como inspiración para presentar relaciones geométricas a través de una narrativa visual clara y progresiva \cite{LyublinskayaGeoGebra}, mientras que \textit{Mathematics for Computer Graphics} brindó fundamentos sobre transformaciones geométricas y rotaciones útiles para ubicar correctamente el cuadrado de la hipotenusa \cite{VinceMathGraphics}.
+
+El resultado es una aplicación ligera, visualmente atractiva y con controles simples (Pausar, Reanudar, Reiniciar), lo cual facilita su uso tanto en contextos educativos como demostrativos. La aplicación fue probada en dispositivos con resoluciones variadas para verificar la correcta adaptación de la interfaz y la fluidez de la animación.
+
+
+\section{Resultados}
+
+% 
+
+En la imagen \ref{fig:captura1}  se muestra la pantalla inicial que recibe al usuario al ingresar a la aplicación. Esta vista da inicio a la animación del Teorema de Pitágoras, mostrando progresivamente los elementos geométricos. En la parte inferior se encuentran tres botones de control (Pausar, Reanudar y Reiniciar), los cuales se describen a continuación.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.28\textwidth]{assets/img1.png}
+    \caption{Captura de pantalla inicial de \textit{Pitagoras Animation}}
+    \label{fig:captura1}
+\end{figure}
+
+
+\bigskip
+
+En la imagen \ref{fig:captura3} se observa el flujo de la animación dentro de la aplicación. La secuencia inicia con la aparición del triángulo rectángulo, seguido por el despliegue del cuadrado sobre el cateto vertical (izquierda), luego el cuadrado sobre el cateto horizontal (parte inferior), y finalmente el cuadrado correspondiente a la hipotenusa (parte superior). En la parte inferior de la interfaz se encuentran tres botones funcionales: uno para pausar la animación en cualquier momento, otro para reanudarla desde el punto donde se detuvo, y un tercero para reiniciar el proceso desde el inicio.
+
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.28\textwidth]{assets/img3.png}
+    \caption{Captura de pantalla de animacion en curso}
+    \label{fig:captura3}
+\end{figure}
+
+
+
+
+\bigskip
+
+La imagen \ref{fig:captura4} muestra una etapa avanzada de la animación del Teorema de Pitágoras dentro de la aplicación. En el centro de la pantalla se visualiza un triángulo rectángulo con sus tres cuadrados construidos sobre cada uno de sus lados. El cuadrado rojo representa el cateto \( a \) con la etiqueta \( a^2 \), el cuadrado azul oscuro representa el cateto \( b \) con la etiqueta \( b^2 \), y el cuadrado morado inclinado representa la hipotenusa \( c \) con la etiqueta \( c^2 \). Esta representación gráfica permite ilustrar visualmente que \( a^2 + b^2 = c^2 \).
+
+
+
+
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.28\textwidth]{assets/img4.png}
+    \caption{Pantalla que muestra el triángulo rectángulo y los tres cuadrados construidos sobre sus lados.}
+    \label{fig:captura4}
+\end{figure}
+
+
+
+
+
+
+\newpage
+%Si el usuario selecciona la opción de \textit{}
+
+\section{Conclusión}
+
+El desarrollo de la animación interactiva del Teorema de Pitágoras en Android logró su objetivo principal: ofrecer una representación visual clara, didáctica y dinámica de este principio matemático fundamental. Utilizando el lenguaje Java y componentes personalizados de Android (\texttt{View}, \texttt{Canvas}, \texttt{Paint} y \texttt{ValueAnimator}), se diseñó una experiencia visual envolvente que guía al usuario a través de la construcción progresiva del triángulo rectángulo y los cuadrados correspondientes a sus lados.
+\\ \\ 
+
+El proyecto combinó técnicas de programación gráfica con conceptos geométricos para reforzar el entendimiento de la fórmula \( a^2 + b^2 = c^2 \) mediante colores diferenciados, etiquetas animadas y transiciones suaves. Además, se implementaron controles de interacción que permiten pausar, reanudar y reiniciar la animación, brindando al usuario un mayor control sobre la experiencia de aprendizaje.
+
+Durante su implementación se consultaron fuentes educativas y técnicas, tanto del ámbito matemático como del desarrollo de software, lo cual permitió asegurar rigor conceptual y calidad en la ejecución visual. La separación entre lógica de animación, representación gráfica y controles de usuario facilitó la organización del código.
+
+Esta aplicación puede ser empleada como material de apoyo en entornos educativos o como ejemplo de integración entre geometría y desarrollo visual en dispositivos móviles. Como mejoras futuras se contempla añadir explicaciones guiadas, sonidos interactivos, y versiones en otros lenguajes de programación para expandir su alcance y utilidad.
+
+
+
+
+
+\addcontentsline{toc}{section}{Referencias} 
+
+\printbibliography
+
+\end{document}
